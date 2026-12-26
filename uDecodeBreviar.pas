@@ -192,7 +192,7 @@ begin
     fCurrTag:=fFound^.Tag;
     cls:=fCurrTag.ClassName;
     if not afterhdr then begin
-      if cls='tts_heading' then afterhdr:=true;
+      if (cls='tts_heading') or (cls='tts-heading') then afterhdr:=true;
     end else
     //tts_heading utan vagyunk
     if cls='respons' then begin
@@ -235,7 +235,7 @@ begin
       if (Length(fCurrTag.SubTags)>0) and (fCurrTag.SubTags[0].Txt='KÖNYÖRGÉS') then
         fKonyorges:=true;         {240101_0r}
     end else
-    if cls='tts_section' then begin
+    if (cls='tts_section') or (cls='tts-section') then begin
       //szekcio kezdete
       fPsalmState:=0;
       fKonyorges:=false;
@@ -265,6 +265,9 @@ begin
     end else
     if cls='section-title' then begin      {260101_0c}
       //pl. 'HIMNUSZ' cim
+    end else
+    if (cls='') and ((fCurrTag.NameStr='script') or (fCurrTag.NameStr='span')) then begin
+      //mittommi
     end else
 
     //barmi egyeb
