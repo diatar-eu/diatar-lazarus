@@ -100,7 +100,8 @@ type
     fKottaVonal: char;                 //kottasor elejere
     fKottaElo, fKottaRitm,
       fKottaMod, fKottaSzaar,
-      fKottaTriola: string;            //kottasor elejere
+      fKottaTriola,
+      fKottaTomor: string;            //kottasor elejere
 
     fThisYend: integer;               //az Y vege (csak ujrarajzolaskor kell)
     fPrevYend: integer;               //az utoljara kirajzolt kep Yvege
@@ -232,7 +233,7 @@ begin
   s := '';
   if fKottaVonal<>'5' then s:='-'+fKottaVonal;
   if fKottaKulcs > ' ' then s:=s+'k'+fKottaKulcs;
-  s:=s+fKottaElo+fKottaRitm+fKottaMod+fKottaSzaar+fKottaTriola;
+  s:=s+fKottaElo+fKottaRitm+fKottaMod+fKottaSzaar+fKottaTriola+fKottaTomor;
   if s > '' then begin
     if Assigned(fKottaBmp) then
       Kottazo.Draw(fKottaBmp.Canvas, s, fKottaRX)
@@ -340,16 +341,16 @@ begin
       else
         fDest.Line(fX, fY + py, fKottaRX, fY + py);
     end;
-    fX := fKottaRX;
+    fX := fKottaRX + fHyphenWidth;
   end;
-  fKottaRX := fX;
+  fKottaRX:=fX;
   len := Length(TxT);
   i := 1;
   while i < len do begin
     if drawit and Assigned(fKottaBmp) then
-      Kottazo.Draw(fKottaBmp.Canvas, fKottaRitm+fKottaSzaar+fKottaTriola+fKottaMod+copy(Txt, i, 2), fKottaRX)
+      Kottazo.Draw(fKottaBmp.Canvas, fKottaRitm+fKottaSzaar+fKottaTriola+fKottaTomor+fKottaMod+copy(Txt, i, 2), fKottaRX)
     else
-      Kottazo.Draw(nil, fKottaRitm+fKottaSzaar+fKottaTriola+fKottaMod+copy(Txt, i, 2), fKottaRX);
+      Kottazo.Draw(nil, fKottaRitm+fKottaSzaar+fKottaTriola+fKottaTomor+fKottaMod+copy(Txt, i, 2), fKottaRX);
     if (Txt[i] in ['-','k', 'e', 'E', 'u', 'U']) then begin
       fX := fKottaRX;
       //if drawit then begin
@@ -362,13 +363,19 @@ begin
         end;
       //end;
     end else if Txt[i] in ['r', 'R'] then begin
-      fKottaRitm := copy(Txt, i, 2);
+      if Txt[i+1]='t' then
+        fKottaTomor:=copy(Txt, i, 2)
+      else
+        fKottaRitm := copy(Txt, i, 2);
     end else if Txt[i] in ['m', 'M'] then begin
       fKottaMod := copy(Txt, i, 2);
     end else if Txt[i] in ['1', '2', '3'] then begin
       fKottaMod := '';
-    end else if (Txt[i]='[') and (Txt[i+1] in ['0','1']) then begin
-      fKottaSzaar:=copy(Txt,i,2);
+    end else if (Txt[i] in ['[',']']) then begin
+      if (Txt[i+1] in ['0','1']) then
+        fKottaSzaar:=copy(Txt,i,2)
+      else if (Txt[i+1] in ['3','5']) then
+        fKottaTriola:=copy(Txt,i,2);
     end;
     Inc(i, 2);
   end;
@@ -564,13 +571,14 @@ end;
 function tPaintResizedText.TestDraw(const Txt: string; hright: boolean): integer;
 var
   saveX, saveAX, saveKX, saveArcX: integer;
-  saveElo, saveSzaar, saveRitm, saveMod: string;
+  saveElo, saveSzaar, saveRitm, saveMod, saveTomor, saveTriola: string;
   saveKulcs: char;
   saveFS: tFontStyles;
   savedrawit: boolean;
 begin
   saveX:=fX; saveAX:=fAkkordRX; saveKX:=fKottaRX; saveFS:=fFS;
   saveElo:=fKottaElo; saveRitm:=fKottaRitm; saveSzaar:=fKottaSzaar;
+  saveTomor:=fKottaTomor; saveTriola:=fKottaTriola;
   saveMod:=fKottaMod; saveKulcs:=fKottaKulcs; saveArcX:=fArcX;
   savedrawit:=drawit;
   if fUseKotta then Kottazo.SaveState;
@@ -585,6 +593,7 @@ begin
 
   fX := saveX; fAkkordRX := saveAX; fKottaRX := saveKX; fFS := saveFS;
   fKottaElo:=saveElo; fKottaRitm:=saveRitm; fKottaSzaar:=saveSzaar;
+  fKottaTomor:=saveTomor; fKottaTriola:=saveTriola;
   fKottaMod:=saveMod; fKottaKulcs:=saveKulcs; fArcX:=saveArcX;
   drawit := savedrawit;
   if fUseKotta then Kottazo.RestoreState;
@@ -768,7 +777,7 @@ var
   i,n,slc: integer;
   fSaveFS: tFontStyles;
   fSaveWI,fSaveY: integer;
-  fSaveKR,fSaveKM,fSaveKE,fSaveKS: string;
+  fSaveKR,fSaveKM,fSaveKE,fSaveKS, fSaveKT, fSaveK3: string;
   fSaveKK: char;
 begin
   fFS := fDefFS;
@@ -776,11 +785,12 @@ begin
   fWordIndex := 0;
   fKottaElo:=''; fKottaKulcs:=' '; fKottaVonal:='5';
   for i := 0 to fLines.Count - 1 do begin
-    fKottaRitm:=''; fKottaSzaar:=''; fKottaMod:='';
+    fKottaRitm:=''; fKottaSzaar:=''; fKottaMod:=''; fKottaTomor:=''; fKottaTriola:='';
     if drawit then begin
       drawit:=false;
       fSaveFS:=fFS; fSaveWI:=fWordIndex; fSaveY:=fY; fSaveKR:=fKottaRitm;
       fSaveKM:=fKottaMod; fSaveKE:=fKottaElo; fSaveKK:=fKottaKulcs; fSaveKS:=fKottaSzaar;
+      fSaveKT:=fKottaTomor; fSaveK3:=fKottaTriola;
       fPriorityTest:=false; fPriorityCnt:=0; fSubLineCnt:=0;
       Draw1Line(fLines[i]);
       n:=fPriorityCnt; slc:=fSubLineCnt;
@@ -788,12 +798,14 @@ begin
       while fPriorityIdx<=n do begin
         fFS:=fSaveFS; fWordIndex:=fSaveWI; fY:=fSaveY; fKottaRitm:=fSaveKR;
         fKottaMod:=fSaveKM; fKottaElo:=fSaveKE; fKottaKulcs:=fSaveKK; fKottaSzaar:=fSaveKS;
+        fKottaTomor:=fSaveKT; fKottaTriola:=fSaveK3;
         fSubLineCnt:=0; fPriorityCnt:=0; Draw1Line(fLines[i]);
         if fSubLineCnt=slc then break;
         Inc(fPriorityIdx);
       end;
       fFS:=fSaveFS; fWordIndex:=fSaveWI; fY:=fSaveY; fKottaRitm:=fSaveKR;
-      fkottamod:=fSaveKM; fKottaElo:=fSaveKE; fKottaKulcs:=fSaveKK; fKottaSzaar:=fSaveKS;
+      fKottaMod:=fSaveKM; fKottaElo:=fSaveKE; fKottaKulcs:=fSaveKK; fKottaSzaar:=fSaveKS;
+      fKottaTomor:=fSaveKT; fKottaTriola:=fSaveK3;
       drawit:=true;
       fPriorityCnt:=0;
     end;

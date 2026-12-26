@@ -828,6 +828,7 @@ begin
   if (Globals.EndAsk=eaNothing) and not Globals.SerialNetAskOff then begin
     if Globals.EndProg+ep=epNothing then ep:=epProjectorOFF;
     Network.EndProgram(Globals.EndProg+ep);
+    MQTT_IO.StateChanged;
     exit;
   end;
   NetOffDlg:=tNetOffDlg.Create(Self);
@@ -847,6 +848,7 @@ begin
     if NetOffDlg.PcOffCk.Checked then Network.EndProgram(epShutdown+ep) else
     if NetOffDlg.ProgOffCk.Checked then Network.EndProgram(epStop+ep) else
     if ep=epNothing then Network.EndProgram(epProjectorOFF);
+    MQTT_IO.StateChanged;
   finally
     FreeAndNil(NetOffDlg);
   end;

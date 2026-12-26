@@ -32,10 +32,13 @@ szovegsoron beluli specialis elemek:
 DTZ formatum:
 -------------
 
-  B <konyvtar>    bazis konyvtar
-  Z <id> <fajl>   vershez tartozo zene
-  z <id> <fajl>   versszakhoz tartozo zene
-  i <id> <msec>   idozitett tovabbitas
+  B<konyvtar>    hang bazis konyvtar
+  b<konyvtar>    kotta bazis konyvtar
+  Z<id> <fajl>   vershez tartozo zene
+  z<id> <fajl>   versszakhoz tartozo zene
+  F<id> <fajl>   vershez tartozo kotta
+  f<id> <fajl>   versszakhoz tartozo kotta
+  i<id> <msec>   idozitett tovabbitas
 
 
 DIA formatum:

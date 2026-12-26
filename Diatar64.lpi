@@ -1142,10 +1142,12 @@
       <Unit122>
         <Filename Value="uDecodeBreviar.pas"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="474"/>
-        <CursorPos X="14" Y="491"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="256"/>
+        <CursorPos X="90" Y="269"/>
         <UsageCount Value="200"/>
+        <Loaded Value="True"/>
       </Unit122>
       <Unit123>
         <Filename Value="uHtml.pas"/>
@@ -1467,7 +1469,7 @@
         <Filename Value="umqtt.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="uMQTT"/>
-        <EditorIndex Value="3"/>
+        <EditorIndex Value="2"/>
         <TopLine Value="772"/>
         <CursorPos X="7" Y="781"/>
         <UsageCount Value="200"/>
@@ -1577,7 +1579,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="111"/>
         <CursorPos X="47" Y="135"/>
-        <UsageCount Value="122"/>
+        <UsageCount Value="123"/>
       </Unit172>
       <Unit173>
         <Filename Value="C:\lazarus64\lcl\buttons.pp"/>
@@ -1604,7 +1606,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="13"/>
         <CursorPos Y="2"/>
-        <UsageCount Value="84"/>
+        <UsageCount Value="85"/>
       </Unit175>
       <Unit176>
         <Filename Value="umqttregistration.pas"/>
@@ -1616,7 +1618,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="48"/>
         <CursorPos Y="62"/>
-        <UsageCount Value="80"/>
+        <UsageCount Value="81"/>
       </Unit176>
       <Unit177>
         <Filename Value="umqttprofil.pas"/>
@@ -1628,7 +1630,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="177"/>
         <CursorPos X="43" Y="187"/>
-        <UsageCount Value="77"/>
+        <UsageCount Value="78"/>
       </Unit177>
       <Unit178>
         <Filename Value="umqttreceiver.pas"/>
@@ -1640,7 +1642,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="83"/>
         <CursorPos X="42" Y="96"/>
-        <UsageCount Value="76"/>
+        <UsageCount Value="77"/>
       </Unit178>
       <Unit179>
         <Filename Value="C:\lazarus\fpc\3.2.2\source\rtl\objpas\sysutils\sysstrh.inc"/>
@@ -1652,10 +1654,9 @@
       <Unit180>
         <Filename Value="mqttpsw.inc"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
-        <EditorIndex Value="2"/>
-        <UsageCount Value="73"/>
-        <Loaded Value="True"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="21" Y="5"/>
+        <UsageCount Value="74"/>
       </Unit180>
       <Unit181>
         <Filename Value="C:\lazarus64\lcl\controls.pp"/>
@@ -1752,105 +1753,124 @@
         <UsageCount Value="11"/>
       </Unit193>
     </Units>
-    <JumpHistory Count="25" HistoryIndex="24">
+    <JumpHistory Count="30" HistoryIndex="29">
       <Position1>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1347" TopLine="1336"/>
+        <Caret Line="1348" TopLine="1336"/>
       </Position1>
       <Position2>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1348" TopLine="1336"/>
+        <Caret Line="1349" TopLine="1336"/>
       </Position2>
       <Position3>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1349" TopLine="1336"/>
+        <Caret Line="1346" TopLine="1336"/>
       </Position3>
       <Position4>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1346" TopLine="1336"/>
+        <Caret Line="1347" TopLine="1336"/>
       </Position4>
       <Position5>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1347" TopLine="1336"/>
+        <Caret Line="1348" TopLine="1336"/>
       </Position5>
       <Position6>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1348" TopLine="1336"/>
+        <Caret Line="1349" TopLine="1336"/>
       </Position6>
       <Position7>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1349" TopLine="1336"/>
+        <Caret Line="1346" TopLine="1336"/>
       </Position7>
       <Position8>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1346" TopLine="1336"/>
+        <Caret Line="1351" TopLine="1338"/>
       </Position8>
       <Position9>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1347" TopLine="1336"/>
+        <Caret Line="1352" TopLine="1339"/>
       </Position9>
       <Position10>
         <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1348" TopLine="1336"/>
+        <Caret Line="1353" TopLine="1341"/>
       </Position10>
       <Position11>
-        <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1349" TopLine="1336"/>
+        <Filename Value="usetupform.pas"/>
+        <Caret Line="1364" Column="3" TopLine="1361"/>
       </Position11>
       <Position12>
-        <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1346" TopLine="1336"/>
+        <Filename Value="usetupform.pas"/>
+        <Caret Line="1364" Column="3" TopLine="1361"/>
       </Position12>
       <Position13>
-        <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1351" TopLine="1338"/>
+        <Filename Value="usetupform.pas"/>
       </Position13>
       <Position14>
-        <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1352" TopLine="1339"/>
+        <Filename Value="usetupform.pas"/>
+        <Caret Line="841" Column="33" TopLine="815"/>
       </Position14>
       <Position15>
-        <Filename Value="umqtt_io.pas"/>
-        <Caret Line="1353" TopLine="1341"/>
+        <Filename Value="usetupform.pas"/>
+        <Caret Line="841" Column="33" TopLine="815"/>
       </Position15>
       <Position16>
-        <Filename Value="usetupform.pas"/>
-        <Caret Line="1364" Column="3" TopLine="1361"/>
-      </Position16>
-      <Position17>
-        <Filename Value="usetupform.pas"/>
-        <Caret Line="1364" Column="3" TopLine="1361"/>
-      </Position17>
-      <Position18>
-        <Filename Value="usetupform.pas"/>
-      </Position18>
-      <Position19>
-        <Filename Value="usetupform.pas"/>
-        <Caret Line="841" Column="33" TopLine="815"/>
-      </Position19>
-      <Position20>
-        <Filename Value="usetupform.pas"/>
-        <Caret Line="841" Column="33" TopLine="815"/>
-      </Position20>
-      <Position21>
         <Filename Value="umqtt_io.pas"/>
         <Caret Line="1358" Column="38" TopLine="1348"/>
-      </Position21>
-      <Position22>
+      </Position16>
+      <Position17>
         <Filename Value="umqtt_io.pas"/>
-      </Position22>
-      <Position23>
+      </Position17>
+      <Position18>
         <Filename Value="umqtt_io.pas"/>
         <Caret Line="47" Column="13" TopLine="21"/>
-      </Position23>
-      <Position24>
+      </Position18>
+      <Position19>
         <Filename Value="umqtt_io.pas"/>
         <Caret Line="103" Column="14" TopLine="79"/>
-      </Position24>
-      <Position25>
+      </Position19>
+      <Position20>
         <Filename Value="umqtt_io.pas"/>
         <Caret Line="231" Column="5" TopLine="208"/>
+      </Position20>
+      <Position21>
+        <Filename Value="uDecodeBreviar.pas"/>
+        <Caret Line="459" Column="57" TopLine="447"/>
+      </Position21>
+      <Position22>
+        <Filename Value="uDecodeBreviar.pas"/>
+      </Position22>
+      <Position23>
+        <Filename Value="uDecodeBreviar.pas"/>
+        <Caret Line="44" Column="13" TopLine="18"/>
+      </Position23>
+      <Position24>
+        <Filename Value="uDecodeBreviar.pas"/>
+        <Caret Line="190" Column="11" TopLine="164"/>
+      </Position24>
+      <Position25>
+        <Filename Value="uDecodeBreviar.pas"/>
+        <Caret Line="193" Column="15" TopLine="177"/>
       </Position25>
+      <Position26>
+        <Filename Value="uDecodeBreviar.pas"/>
+        <Caret Line="38" Column="5" TopLine="22"/>
+      </Position26>
+      <Position27>
+        <Filename Value="uDecodeBreviar.pas"/>
+        <Caret Line="603" TopLine="572"/>
+      </Position27>
+      <Position28>
+        <Filename Value="uDecodeBreviar.pas"/>
+        <Caret Line="201" TopLine="200"/>
+      </Position28>
+      <Position29>
+        <Filename Value="uDecodeBreviar.pas"/>
+        <Caret Line="271" Column="13" TopLine="256"/>
+      </Position29>
+      <Position30>
+        <Filename Value="uDecodeBreviar.pas"/>
+        <Caret Line="269" Column="79" TopLine="254"/>
+      </Position30>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
